@@ -11,10 +11,7 @@ The research was inspired by Aleksey Shipilëv’s article:
 
 > JVM Anatomy Quark #18: Scalar Replacement
 
----
-
 ## Benchmarks
-
 ### Scalar Replacement
 
 ```java
@@ -28,8 +25,6 @@ public int scalarReplacement() {
 The object does not escape and does not require identity semantics.  
 HotSpot eliminates the allocation completely using Escape Analysis and Scalar Replacement.
 
----
-
 ### Allocation Without Escape Analysis Optimization
 
 ```java
@@ -42,8 +37,6 @@ public int allocationWithoutEscape() {
 
 `System.identityHashCode()` requires real object identity, forcing HotSpot to materialize the object and preventing Scalar Replacement.
 
----
-
 ### Allocation With Escape
 
 ```java
@@ -54,8 +47,6 @@ public Point allocationWithEscape() {
 ```
 
 The object escapes from the method, so the allocation cannot be eliminated.
-
----
 
 ## Benchmark Results
 
@@ -70,8 +61,6 @@ The results show:
 - ordinary allocations in HotSpot are very cheap due to TLABs;
 - object identity operations are significantly more expensive.
 
----
-
 ## Running
 
 ```bash
@@ -84,17 +73,11 @@ Run benchmarks:
 java -jar target/benchmarks.jar -prof perfasm
 ```
 
----
-
 ## Technologies
-
 - Java 21
 - JMH
 - perfasm
 - JUnit 5
 
----
-
 ## Notes
-
 This project is intended for educational and research purposes to better understand JVM internals, JIT optimizations, Escape Analysis, and allocation elimination in HotSpot.
