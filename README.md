@@ -9,7 +9,7 @@ The project demonstrates how the JIT compiler can:
 
 The research was inspired by Aleksey Shipilëv’s article:
 
-> JVM Anatomy Quark #18: Scalar Replacement
+> [JVM Anatomy Quark #18: Scalar Replacement](https://shipilev.net/jvm/anatomy-quarks/18-scalar-replacement/)
 
 ## Benchmarks
 ### Scalar Replacement
