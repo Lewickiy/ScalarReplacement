@@ -30,9 +30,14 @@ public class ScalarReplacementBenchmark {
     }
 
     @Benchmark
-    public int notScalarReplacement() {
+    public int allocationWithoutEscape() {
         Point p = new Point(x, 10);
         return System.identityHashCode(p);
+    }
+
+    @Benchmark
+    public Point allocationWithEscape() {
+        return new Point(x, 10);
     }
 
     static class Point {
